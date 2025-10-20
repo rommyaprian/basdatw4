@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ERD - 5 Kasus Intersection (HTML)</title>
+  <style>
+    :root{--card-bg:#fff;--accent:#0b74de;--muted:#666}
+    body{font-family:Inter, system-ui, -apple-system, Roboto, "Segoe UI", Arial; background:#f4f7fb; margin:0; padding:32px; color:#222}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+    h1{font-size:20px;margin:0}
+    p.lead{margin:0;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+    .card{background:var(--card-bg);border-radius:12px;padding:16px;box-shadow:0 6px 18px rgba(20,30,50,0.06)}
+    .card h2{margin:0 0 8px 0;font-size:16px}
+    .desc{font-size:13px;color:var(--muted);margin-bottom:12px}
+
+    /* Entity box */
+    .erd{display:flex;gap:18px;align-items:flex-start}
+    .entity{min-width:140px;border-radius:8px;padding:10px 12px;background:#f8fbff;border:1px solid #e6f0fb}
+    .entity .title{font-weight:700;margin-bottom:6px}
+    .entity .cols{font-size:13px;color:#334}
+    .assoc{background:#fff7eb;border:1px solid #ffe7c7}
+
+    /* simple svg connector area */
+    .svg-area{flex:1;min-height:120px;display:flex;align-items:center;justify-content:center}
+    svg{width:100%;height:100%}
+
+    /* table view */
+    .table-view{margin-top:12px;border-top:1px dashed #eee;padding-top:10px;font-size:13px}
+    .code{background:#0f1724;color:#fff;padding:8px;border-radius:6px;font-family:monospace;font-size:12px;overflow:auto}
+
+  </style>
+</head>
+<body>
+
+  <main class="grid">
+    <!-- 1 Mahasiswa - MataKuliah -->
+    <section class="card">
+      <h2>1. Mahasiswa &lt;— KRS —&gt; MataKuliah</h2>
+      <p class="desc">Hubungan M:N antara Mahasiswa dan MataKuliah dipecah oleh entitas <strong>KRS</strong>.</p>
+      <div class="erd">
+        <div class="entity">
+          <div class="title">Mahasiswa</div>
+          <div class="cols">id_mahasiswa (PK)<br>nama<br>jurusan</div>
+        </div>
+
+        <div class="svg-area">
+          <svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid meet">
+            <rect x="110" y="28" width="80" height="64" rx="8" fill="#fff7f0" stroke="#ffd6a5" />
+            <text x="150" y="54" text-anchor="middle" font-size="12" font-weight="700">KRS</text>
+            <text x="150" y="72" text-anchor="middle" font-size="11">id_mhs, id_matkul</text>
+            <path d="M100 60 C125 30, 125 30, 110 50" stroke="#9fbff5" fill="transparent" stroke-width="2" />
+            <path d="M200 60 C175 30, 175 30, 190 50" stroke="#9fbff5" fill="transparent" stroke-width="2" />
+          </svg>
+        </div>
+
+        <div class="entity">
+          <div class="title">MataKuliah</div>
+          <div class="cols">id_matkul (PK)<br>nama_matkul<br>sks</div>
+        </div>
+      </div>
+
+      <div class="table-view">
+        <div><strong>Contoh struktur tabel KRS:</strong></div>
+        <div class="code">CREATE TABLE KRS (id_mahasiswa INT, id_matkul INT, semester VARCHAR(10), nilai CHAR(2), PRIMARY KEY(id_mahasiswa,id_matkul));</div>
+      </div>
+    </section>
+
+    <!-- 2 Dokter - Perawatan - Pasien -->
+    <section class="card">
+      <h2>2. Dokter &lt;— Perawatan —&gt; Pasien</h2>
+      <p class="desc">Setiap pasien mungkin ditangani oleh banyak dokter dan sebaliknya. Entitas penghubung <strong>Perawatan</strong> menampung atribut khusus kunjungan.</p>
+      <div class="erd">
+        <div class="entity">
+          <div class="title">Dokter</div>
+          <div class="cols">id_dokter (PK)<br>nama_dokter<br>spesialis</div>
+        </div>
+
+        <div class="svg-area">
+          <svg viewBox="0 0 300 120">
+            <rect x="110" y="28" width="80" height="64" rx="8" fill="#f0fff7" stroke="#b9f2d0"/>
+            <text x="150" y="54" text-anchor="middle" font-size="12" font-weight="700">Perawatan</text>
+            <text x="150" y="72" text-anchor="middle" font-size="11">id_dok, id_pasien, tanggal</text>
+            <path d="M100 60 C125 30, 125 30, 110 50" stroke="#7fd1a6" fill="transparent" stroke-width="2" />
+            <path d="M200 60 C175 30, 175 30, 190 50" stroke="#7fd1a6" fill="transparent" stroke-width="2" />
+          </svg>
+        </div>
+
+        <div class="entity">
+          <div class="title">Pasien</div>
+          <div class="cols">id_pasien (PK)<br>nama_pasien<br>alamat</div>
+        </div>
+      </div>
+
+      <div class="table-view">
+        <div class="code">CREATE TABLE Perawatan (id_dokter INT, id_pasien INT, tanggal DATE, diagnosa TEXT, tindakan TEXT, PRIMARY KEY(id_dokter,id_pasien,tanggal));</div>
+      </div>
+    </section>
+
+    <!-- 3 Siswa - Keikutsertaan - Ekskul -->
+    <section class="card">
+      <h2>3. Siswa &lt;— Keikutsertaan —&gt; Ekstrakurikuler</h2>
+      <p class="desc">M:N antara Siswa dan Ekstrakurikuler. Entitas <strong>Keikutsertaan</strong> menyimpan jabatan atau tahun ajaran.</p>
+      <div class="erd">
+        <div class="entity">
+          <div class="title">Siswa</div>
+          <div class="cols">id_siswa (PK)<br>nama<br>kelas</div>
+        </div>
+
+        <div class="svg-area">
+          <svg viewBox="0 0 300 120">
+            <rect x="110" y="28" width="80" height="64" rx="8" fill="#fff7ff" stroke="#e5c9ff"/>
+            <text x="150" y="54" text-anchor="middle" font-size="12" font-weight="700">Keikutsertaan</text>
+            <text x="150" y="72" text-anchor="middle" font-size="11">id_siswa, id_ekskul, jabatan</text>
+            <path d="M100 60 C125 30, 125 30, 110 50" stroke="#cfa2ff" fill="transparent" stroke-width="2" />
+            <path d="M200 60 C175 30, 175 30, 190 50" stroke="#cfa2ff" fill="transparent" stroke-width="2" />
+          </svg>
+        </div>
+
+        <div class="entity">
+          <div class="title">Ekstrakurikuler</div>
+          <div class="cols">id_ekskul (PK)<br>nama_ekskul<br>pembina</div>
+        </div>
+      </div>
+
+      <div class="table-view">
+        <div class="code">CREATE TABLE Keikutsertaan (id_siswa INT, id_ekskul INT, jabatan VARCHAR(50), tahun_ajaran VARCHAR(9), PRIMARY KEY(id_siswa,id_ekskul));</div>
+      </div>
+    </section>
+
+    <!-- 4 Pegawai - Penugasan - Proyek -->
+    <section class="card">
+      <h2>4. Pegawai &lt;— Penugasan —&gt; Proyek</h2>
+      <p class="desc">Entitas <strong>Penugasan</strong> menyimpan peran pegawai dan jam kerja pada proyek tertentu.</p>
+      <div class="erd">
+        <div class="entity">
+          <div class="title">Pegawai</div>
+          <div class="cols">id_pegawai (PK)<br>nama_pegawai<br>jabatan</div>
+        </div>
+
+        <div class="svg-area">
+          <svg viewBox="0 0 300 120">
+            <rect x="110" y="28" width="80" height="64" rx="8" fill="#f0f7ff" stroke="#cfe5ff"/>
+            <text x="150" y="54" text-anchor="middle" font-size="12" font-weight="700">Penugasan</text>
+            <text x="150" y="72" text-anchor="middle" font-size="11">id_pegawai,id_proyek,peran</text>
+            <path d="M100 60 C125 30, 125 30, 110 50" stroke="#9fc1ff" fill="transparent" stroke-width="2" />
+            <path d="M200 60 C175 30, 175 30, 190 50" stroke="#9fc1ff" fill="transparent" stroke-width="2" />
+          </svg>
+        </div>
+
+        <div class="entity">
+          <div class="title">Proyek</div>
+          <div class="cols">id_proyek (PK)<br>nama_proyek<br>tanggal_mulai</div>
+        </div>
+      </div>
+
+      <div class="table-view">
+        <div class="code">CREATE TABLE Penugasan (id_pegawai INT, id_proyek INT, peran VARCHAR(50), jam_kerja DECIMAL(6,2), PRIMARY KEY(id_pegawai,id_proyek));</div>
+      </div>
+    </section>
+
+    <!-- 5 Supplier - Pasokan - Barang -->
+    <section class="card">
+      <h2>5. Supplier &lt;— Pasokan —&gt; Barang</h2>
+      <p class="desc">Entitas <strong>Pasokan</strong> melacak siapa memasok barang, jumlah dan tanggal pasok.</p>
+      <div class="erd">
+        <div class="entity">
+          <div class="title">Supplier</div>
+          <div class="cols">id_supplier (PK)<br>nama_supplier<br>alamat</div>
+        </div>
+
+        <div class="svg-area">
+          <svg viewBox="0 0 300 120">
+            <rect x="110" y="28" width="80" height="64" rx="8" fill="#f7fff8" stroke="#d8f6e6"/>
+            <text x="150" y="54" text-anchor="middle" font-size="12" font-weight="700">Pasokan</text>
+            <text x="150" y="72" text-anchor="middle" font-size="11">id_supplier,id_barang,jumlah</text>
+            <path d="M100 60 C125 30, 125 30, 110 50" stroke="#a7e6c8" fill="transparent" stroke-width="2" />
+            <path d="M200 60 C175 30, 175 30, 190 50" stroke="#a7e6c8" fill="transparent" stroke-width="2" />
+          </svg>
+        </div>
+
+        <div class="entity">
+          <div class="title">Barang</div>
+          <div class="cols">id_barang (PK)<br>nama_barang<br>harga</div>
+        </div>
+      </div>
+
+      <div class="table-view">
+        <div class="code">CREATE TABLE Pasokan (id_supplier INT, id_barang INT, jumlah INT, tanggal_pasok DATE, PRIMARY KEY(id_supplier,id_barang,tanggal_pasok));</div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

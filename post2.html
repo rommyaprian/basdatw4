@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Apa itu Normalisasi pada ERD?</title>
+  <style>
+    body{
+      margin:0;
+      background:linear-gradient(180deg,var(--bg),#fcfcfc);
+      color:#040e4a;
+      line-height:1.6;
+      padding:36px;
+    }
+    header{
+      display:flex;
+      gap:16px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    h1{
+      margin:0;
+      font-size:24px;
+      letter-spacing:-0.2px;
+    }
+
+    /* Card */
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      padding:20px;
+      box-shadow:0 6px 24px rgba(255, 100, 48, 0.06);
+      margin-bottom:18px;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      
+      <div>
+        <h1>Apa itu normalisasi pada ERD?</h1>
+      </div>
+    </header>
+
+    <section class="card" aria-labelledby="def">
+      <div class="section-title">
+        <h2 id="def">Definisi singkat</h2>
+      </div>
+      <p>
+        Normalisasi adalah proses menata struktur basis data relasional (dan ERD: Entity-Relationship Diagram)
+        agar data disimpan secara efisien, mengurangi duplikasi, dan menghilangkan anomali (insert, update, delete).
+        Tujuan utamanya: menjaga integritas data dan membuat skema mudah dipelihara.
+      </p>
+    </section>
+
+    <section class="card" aria-labelledby="levels">
+      <div class="section-title">
+        <h2 id="levels">Level normalisasi penting</h2>
+      </div>
+
+      <ul>
+        <li><strong>1NF (First Normal Form)</strong> — Setiap atribut hanya berisi nilai atomik (tidak ada list/array dalam kolom).</li>
+        <li><strong>2NF (Second Normal Form)</strong> — Sudah 1NF dan setiap atribut non-kunci bergantung penuh pada primary key (tidak partial dependency).</li>
+        <li><strong>3NF (Third Normal Form)</strong> — Sudah 2NF dan tidak ada transitive dependency (atribut non-kunci tidak bergantung pada atribut non-kunci lain).</li>
+        <li><strong>BCNF (Boyce-Codd Normal Form)</strong> — Versi lebih kuat dari 3NF untuk beberapa kasus dependensi.</li>
+      </ul>
+
+    </section>
+
+</body>
+</html>
